@@ -25,13 +25,13 @@ jobs:
           tar --strip-components 1 -C /home/runner/cmake -xf cmake-3.22.1-Linux-x86_64.tar.gz
           rustup default 1.92.0
           cargo install cargo-ndk
-          rustup target add armv7-linux-androideabi i686-linux-android aarch64-linux-android x86_64-linux-android
+          rustup target add armv7-linux-androideabi arm-linux-androideabi i686-linux-android aarch64-linux-android x86_64-linux-android
           scripts/android/download_android_sdk.sh /home/runner
 
       - name: Install Vulkan SDK
         uses: humbletim/install-vulkan-sdk@v1.2
         with:
-          version: 1.3.296.0
+          version: 1.4.309.0
           cache: true
 
       - name: Cache Rust dependencies
