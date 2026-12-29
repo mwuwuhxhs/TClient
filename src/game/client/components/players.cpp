@@ -545,7 +545,7 @@ void CPlayers::RenderHook(
 		HookPos = mix(vec2(Prev.m_HookX, Prev.m_HookY), vec2(Player.m_HookX, Player.m_HookY), Intra);
 
 	// TClient: play the hook impact once when the hook first becomes attached.
-	if(ClientId >= 0 && Player.m_HookState == 2 && Prev.m_HookState != 2) // HOOK_GRABBED
+	if(ClientId >= 0 && Player.m_HookState == HOOK_GRABBED && Prev.m_HookState != HOOK_GRABBED) // HOOK_GRABBED
 	{
 		static int64_t s_aLastHookImpactTick[MAX_CLIENTS] = {};
 		const int64_t Tick = Client()->GameTick(g_Config.m_ClDummy);
