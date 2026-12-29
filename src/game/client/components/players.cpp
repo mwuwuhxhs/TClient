@@ -544,6 +544,18 @@ void CPlayers::RenderHook(
 	else
 		HookPos = mix(vec2(Prev.m_HookX, Prev.m_HookY), vec2(Player.m_HookX, Player.m_HookY), Intra);
 
+	// TClient: play the hook impact once when the hook first becomes attached.
+	if(g_Config.m_TcHookImpact && ClientId >= 0 && Player.m_HookState == HOOK_GRABBED && Prev.m_HookState != HOOK_GRABBED) // HOOK_GRABBED
+	{
+		static int64_t s_aLastHookImpactTick[MAX_CLIENTS] = {};
+		const int64_t Tick = Client()->GameTick(g_Config.m_ClDummy);
+		if(s_aLastHookImpactTick[ClientId] != Tick)
+		{
+			s_aLastHookImpactTick[ClientId] = Tick;
+			GameClient()->m_Effects.HookImpact(HookPos, Alpha);
+		}
+	}
+
 	if((Pos.x < ScreenRect.m_TopLeft.x && HookPos.x < ScreenRect.m_TopLeft.x) ||
 		(Pos.x > ScreenRect.m_BottomRight.x && HookPos.x > ScreenRect.m_BottomRight.x) ||
 		(Pos.y < ScreenRect.m_TopLeft.y && HookPos.y < ScreenRect.m_TopLeft.y) ||
