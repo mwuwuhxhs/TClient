@@ -393,7 +393,8 @@ void CEffects::Explosion(vec2 Pos, float Alpha)
 
 void CEffects::HookImpact(vec2 Pos, float Alpha)
 {
-	// Bright cyan flash at the point where the hook attaches.
+	const ColorRGBA ImpactColor = color_cast<ColorRGBA>(ColorHSLA(g_Config.m_TcHookImpactColor, true));
+	// Bright flash at the point where the hook attaches.
 	CParticle Flash;
 	Flash.SetDefault();
 	Flash.m_Spr = SPRITE_PART_HIT01;
@@ -402,7 +403,7 @@ void CEffects::HookImpact(vec2 Pos, float Alpha)
 	Flash.m_StartSize = 92.0f;
 	Flash.m_EndSize = 8.0f;
 	Flash.m_Rot = random_angle();
-	Flash.m_Color = ColorRGBA(0.18f, 0.78f, 1.0f, Alpha);
+	Flash.m_Color = ImpactColor.WithAlpha(Alpha);
 	Flash.m_UseAlphaFading = true;
 	Flash.m_StartAlpha = Alpha;
 	Flash.m_EndAlpha = 0.0f;
@@ -424,7 +425,7 @@ void CEffects::HookImpact(vec2 Pos, float Alpha)
 		p.m_Rotspeed = random_float(-pi, pi);
 		p.m_Friction = 0.72f;
 		p.m_Gravity = 0.0f;
-		p.m_Color = ColorRGBA(0.18f, 0.78f, 1.0f, Alpha);
+		p.m_Color = ImpactColor.WithAlpha(Alpha);
 		p.m_UseAlphaFading = true;
 		p.m_StartAlpha = Alpha;
 		p.m_EndAlpha = 0.0f;
